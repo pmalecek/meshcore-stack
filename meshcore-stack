@@ -19,7 +19,7 @@
 set -euo pipefail
 
 # Verze klienta a serveru pro KLIENT_REF=auto / SERVER_REF=auto (mění se s vydáním stacku)
-DEFAULT_KLIENT_REF="v1.0.24"
+DEFAULT_KLIENT_REF="v1.0.25"
 DEFAULT_SERVER_REF="v0.18.0"
 BACKUP_KEEP=3
 
@@ -286,6 +286,8 @@ deploy() {
     download meshcore-server "$sref" "$DIR/src/meshcore-server"
     download meshcore-klient "$kref" "$DIR/src/meshcore-klient"
     [ -f "$DIR/src/meshcore-klient/Dockerfile" ] || die "Klient verze $kref nemá Dockerfile – je potřeba novější verze."
+    # nasazená verze – klient podle ní hlásí dostupnou aktualizaci
+    printf '%s\n' "$kref" > "$DIR/src/meshcore-klient/.version"
 
     info "Sestavuji image (poprvé to může trvat několik minut, na Raspberry Pi i 15 minut)"
     dc build --pull
