@@ -5,6 +5,10 @@ v Dockeru jedním příkazem. Server drží spojení s MeshCore companionem (WiF
 webové rozhraní, které se k serveru samo připojí. Databáze (MariaDB), PHP i Python běží v kontejnerech,
 na počítači stačí Docker.
 
+Pokud se ti stack hodí, můžeš mě podpořit:
+
+<a href="https://buymeacoffee.com/pmalecek89" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="40"></a>
+
 ## Instalace
 
 Na Linuxu (PC, server, Raspberry Pi, kontejner v Proxmoxu) spusť v terminálu nebo přes SSH:
